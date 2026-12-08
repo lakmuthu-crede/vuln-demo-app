@@ -1,0 +1,3 @@
+node_modules/
+__pycache__/
+# NOTE: .env is intentionally NOT ignored so secret scanners can find it

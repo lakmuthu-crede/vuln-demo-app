@@ -1,0 +1,21 @@
+version: "3"
+services:
+  web:
+    # VULN-DKR-09 | Unpinned :latest image tag | CWE-1104 | Low | Non-reproducible builds
+    image: vuln-demo-app:latest
+    # VULN-DKR-10 | Privileged container | CWE-250 | Critical | Full host capabilities
+    privileged: true
+    # VULN-DKR-11 | Docker socket mounted | CWE-250 | Critical | Container can control host Docker
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    # VULN-DKR-12 | Host network mode | CWE-668 | High | No network isolation
+    network_mode: host
+    environment:
+      - DB_PASSWORD=Admin@123456
+  db:
+    image: mysql:5.5
+    # VULN-DKR-13 | DB port published on all interfaces with weak root password | CWE-798 | High | 0.0.0.0:3306 and plaintext password
+    ports:
+      - "0.0.0.0:3306:3306"
+    environment:
+      - MYSQL_ROOT_PASSWORD=root
